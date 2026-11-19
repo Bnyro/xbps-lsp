@@ -1,4 +1,5 @@
 use std::{
+    fs::remove_file,
     io::{self, Write},
     process::Command,
 };
@@ -21,6 +22,9 @@ impl BashExecutor {
         } else {
             result.stderr
         };
-        Ok(String::from_utf8(output).unwrap())
+        let output = String::from_utf8(output).unwrap();
+
+        remove_file(script_file.path())?;
+        Ok(output)
     }
 }
